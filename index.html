@@ -36,7 +36,10 @@ html,body{margin:0;height:100%;background:#1f4a2c;overflow:hidden}
   function off() { if (done) return; done = true; sp.classList.add('off'); setTimeout(function () { sp.remove(); }, 500); }
   window.addEventListener('message', function (e) {
     if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
-    if (e.data && e.data.aafiya === 'ready') off();
+    if (!e.data) return;
+    if (e.data.aafiya === 'ready') off();
+    if (e.data.aafiya === 'tok') { try { e.data.v ? localStorage.setItem('aafiya_tok', e.data.v) : localStorage.removeItem('aafiya_tok'); } catch (x) {} }
+    if (e.data.aafiya === 'getTok' && e.source) { var t = null; try { t = localStorage.getItem('aafiya_tok'); } catch (x) {} e.source.postMessage({ aafiya: 'tok', v: t }, e.origin); }
   });
   setTimeout(off, 9000);
 })();
